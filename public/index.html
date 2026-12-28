@@ -49,9 +49,12 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 .sound-switch{cursor:pointer;color:#16dc76;font-weight:bold}
 .discord{width:100%;border:1px solid #ff6471;border-radius:13px;background:linear-gradient(135deg,#ff283c,#c0001d);color:#fff;padding:14px 9px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 5px 18px #f10d2e44}
 .discord:hover,.hero-join:hover{filter:brightness(1.12)}
-.user-chip{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #772031;border-radius:10px;background:#170d11;font-size:12px}
-.user-chip img{width:32px;height:32px;border-radius:50%}
-.logout-btn{border:0;background:#4b101a;color:#fff;padding:7px;border-radius:7px;cursor:pointer}
+.user-chip{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ff3b4f;border-radius:12px;background:#1a0d12;font-size:12px}
+.user-chip img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #ff6471}
+.user-meta{flex:1;min-width:0;text-align:right}
+.user-meta b{display:block;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-meta small{display:block;color:#39dc81;font-weight:bold}
+.logout-btn{border:1px solid #ff6471;background:#6e1222;color:#fff;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap}
 .hero-panel{position:relative;min-height:625px;overflow:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:15px 15px 17px;background:radial-gradient(ellipse at 50% 30%,#72101b 0,#2b090f 40%,#08070a 80%);border-bottom:2px solid #ec1029}
 .hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09060920 0%,#08060912 48%,#050507 100%),radial-gradient(ellipse at 50% 45%,transparent 0, #060507a8 85%);pointer-events:none}
 .hero-art{position:absolute;inset:0 0 90px;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -181,9 +184,9 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
         <h1>𝐄𝐋𝐈𝐓𝐄 𝐇𝐔𝐁</h1>
       </div>
       <div class="top-actions">
-        <button class="sound-btn" id="soundToggle" type="button" data-sound="toggle">🔊 الأصوات: مفعّلة</button>
-        <div id="authArea">
-          <button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>
+        <button class="sound-btn" id="soundToggleTop" type="button" data-sound="toggle">🔊 الأصوات: مفعّلة</button>
+        <div id="authAreaTop">
+          <button class="discord" id="discordLoginBtnTop" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>
         </div>
       </div>
     </div>
@@ -205,8 +208,8 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
         <div class="welcome-kicker">WELCOME TO OUR <b>COMMUNITY</b></div>
         <div class="welcome-logo">ELITE <b>HUB</b></div>
         <div class="sound-line"><span>🔊</span><span id="soundToggle" class="sound-switch" role="button" tabindex="0" data-sound="toggle">الأصوات: مفعّلة</span></div>
-        <div id="authArea">
-          <button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>
+        <div id="authAreaCard">
+          <button class="discord" id="discordLoginBtnCard" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>
         </div>
       </div>
     </aside>
@@ -594,11 +597,15 @@ document.addEventListener('pointerdown', (e) => {
   if(el) playButtonSound(el.dataset.sound);
 });
 
-const soundToggle = document.getElementById('soundToggle');
-soundToggle.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  soundToggle.classList.toggle('muted', !soundEnabled);
-  soundToggle.textContent = soundEnabled ? 'الأصوات: مفعّلة' : 'الأصوات: مكتومة';
+const soundToggles = [document.getElementById('soundToggle'), document.getElementById('soundToggleTop')].filter(Boolean);
+soundToggles.forEach(btn => {
+  btn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggles.forEach(el => {
+      el.classList.toggle('muted', !soundEnabled);
+      el.textContent = soundEnabled ? 'الأصوات: مفعّلة' : 'الأصوات: مكتومة';
+    });
+  });
 });
 
 function showToast(msg){
@@ -623,10 +630,16 @@ function startDiscordAuth(){
 }
 
 function renderUser(user){
-  const authArea = document.getElementById('authArea');
+  const areas = [
+    document.getElementById('authAreaCard'),
+    document.getElementById('authArea'),
+    document.getElementById('authAreaTop')
+  ].filter(Boolean);
   const statusEl = document.getElementById('authStatusText');
   if(!user){
-    authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>';
+    areas.forEach(a => {
+      a.innerHTML = '<button class="discord" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>';
+    });
     if(statusEl){ statusEl.textContent = 'غير مسجّل'; statusEl.style.color = ''; }
     return;
   }
@@ -634,14 +647,18 @@ function renderUser(user){
     ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
     : 'elite-hub-logo.webp';
   const displayName = user.global_name || user.username || 'Discord User';
-  authArea.innerHTML = `
+  const chipHtml = `
     <div class="user-chip">
       <img src="${avatarUrl}" alt="${displayName}">
-      <span>${displayName}</span>
+      <div class="user-meta">
+        <b>${displayName}</b>
+        <small>● مسجّل</small>
+      </div>
       <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
     </div>
   `;
-  if(statusEl){ statusEl.textContent = displayName; statusEl.style.color = '#44d6a0'; }
+  areas.forEach(a => { a.innerHTML = chipHtml; });
+  if(statusEl){ statusEl.textContent = `مسجّل: ${displayName}`; statusEl.style.color = '#39dc81'; }
 }
 
 function logoutDiscord(){
