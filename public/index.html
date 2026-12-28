@@ -1,1 +1,641 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>𝐄𝐋𝐈𝐓𝐄 𝐇𝐔𝐁</title>
+<style>
+:root{--red:#ff1c2f;--red2:#b80019;--bg:#050507;--panel:#0d0d11;--line:#54101b;--text:#f7f4f5;--muted:#c0b7ba}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 35%,#29080e 0,transparent 58%),#050507}
+a{color:inherit}
+.layout{display:block;min-height:100vh}
+.site-header{height:auto;min-height:112px;display:flex;align-items:center;gap:24px;padding:10px 20px;background:linear-gradient(90deg,#070709,#13090d 48%,#070709);border-bottom:2px solid #a90e22;box-shadow:0 8px 30px #000b;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:13px;flex:0 0 390px;min-width:240px}
+.mark{width:92px;height:92px;border-radius:15px;overflow:hidden;border:1px solid #8c1b2b;box-shadow:0 0 22px #f10c2d44;background:#09090b}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.logo b{display:block;font-size:clamp(21px,2.4vw,34px);font-style:italic;letter-spacing:1px;white-space:nowrap}
+.logo b span{color:#ff1b2f}
+.logo small{display:block;text-align:center;font-size:12px;letter-spacing:2px;margin-top:3px;color:#eee}
+.nav{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;flex:1;padding:5px 0}
+.nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#eee;padding:13px 12px;border-radius:12px;cursor:pointer;font:700 13px Tahoma,Arial;display:flex;align-items:center;gap:8px;transition:.18s}
+.nav button .nav-ico{width:22px;height:22px;display:grid;place-items:center;font-size:15px;color:#fff;background:#19191f;border-radius:5px}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,#ff2438,#bd001b);border-color:#ff6573;box-shadow:0 0 18px #f20b2e66;color:white}
+main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
+.top{display:none}
+.home-grid{display:grid;grid-template-columns:minmax(220px,280px) minmax(420px,1fr) minmax(270px,345px);gap:14px;align-items:stretch;min-height:625px}
+.left-panel,.right-panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.side-card{background:linear-gradient(145deg,#100e12,#08080b);border:1px solid #a0172b;border-radius:15px;padding:14px;box-shadow:0 0 18px #e10b2412,inset 0 0 20px #f20d1707}
+.side-card h3{font-size:17px;margin:0 0 12px;color:#fff;display:flex;align-items:center;gap:9px}
+.side-card h3>span,.side-card h3:first-letter{color:var(--red)}
+.community-card{padding:14px 12px}
+.community-card h3{padding:2px 5px 13px;border-bottom:1px solid #332027;font-size:19px}
+.community-card h3 span{font-size:25px;color:var(--red);margin-left:9px}
+.side-link{display:flex;align-items:center;gap:12px;width:100%;text-align:right;margin-top:7px;padding:12px;border-radius:12px;border:1px solid #29252c;background:linear-gradient(145deg,#19171c,#0e0d11);color:#f4eff0;font:700 14px Tahoma;cursor:pointer}
+.side-link span{font-size:20px;color:#e6e5ec}
+.side-link:hover{border-color:#ff3146;background:#251016}
+.welcome-card{margin-top:auto;padding:16px 13px}
+.welcome-kicker{font-size:12px;font-weight:bold;text-align:center}
+.welcome-kicker b{color:var(--red)}
+.welcome-logo{font-size:36px;font-weight:1000;font-style:italic;letter-spacing:-2px;text-align:center;margin:12px 0}
+.welcome-logo b{color:#ff1d31}
+.sound-line{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 18px;font-size:14px}
+.sound-line>span:first-child{color:#00db73;font-size:20px}
+.sound-switch{cursor:pointer;color:#16dc76;font-weight:bold}
+.discord{width:100%;border:1px solid #ff6471;border-radius:13px;background:linear-gradient(135deg,#ff283c,#c0001d);color:#fff;padding:14px 9px;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 5px 18px #f10d2e44}
+.discord:hover,.hero-join:hover{filter:brightness(1.12)}
+.user-chip{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #772031;border-radius:10px;background:#170d11;font-size:12px}
+.user-chip img{width:32px;height:32px;border-radius:50%}
+.logout-btn{border:0;background:#4b101a;color:#fff;padding:7px;border-radius:7px;cursor:pointer}
+.hero-panel{position:relative;min-height:625px;overflow:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:15px 15px 17px;background:radial-gradient(ellipse at 50% 30%,#72101b 0,#2b090f 40%,#08070a 80%);border-bottom:2px solid #ec1029}
+.hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09060920 0%,#08060912 48%,#050507 100%),radial-gradient(ellipse at 50% 45%,transparent 0, #060507a8 85%);pointer-events:none}
+.hero-art{position:absolute;inset:0 0 90px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.hero-art img{height:min(100%,540px);width:min(100%,540px);object-fit:contain;filter:drop-shadow(0 0 35px #f10b2f88)}
+.hero-brand,.hero-tag,.hero-sub,.hero-family,.hero-join,.hero-counts,.hero-actions,.hub-list,.staff-drawer{position:relative;z-index:1}
+.hero-brand{font-size:clamp(32px,5vw,64px);font-weight:1000;font-style:italic;letter-spacing:-3px;text-shadow:0 4px 8px #000,0 0 22px #e5002c;margin-bottom:4px}
+.hero-brand b{color:#ff1b31}
+.hero-tag{font-size:clamp(16px,2vw,23px);font-weight:bold;text-shadow:0 2px 8px #000;margin-top:2px}
+.hero-sub{font-size:clamp(15px,1.8vw,22px);margin-top:4px;text-shadow:0 2px 8px #000}
+.hero-sub i{font-style:normal;color:#ff243a;padding:0 7px}
+.hero-family{font-size:18px;margin-top:7px;text-shadow:0 2px 8px #000}
+.hero-join{margin-top:9px;padding:8px 30px;background:linear-gradient(110deg,#ad0019,#ff2339,#ad0019);clip-path:polygon(5% 0,100% 0,94% 100%,0 100%);font-size:19px;font-weight:bold;font-style:italic;text-decoration:none;text-shadow:0 2px 5px #300}
+.hero-counts{display:flex;align-items:center;gap:17px;margin-top:11px;font-size:14px}
+.hero-counts b{height:20px;border-left:2px solid #ddd}
+.hero-actions{display:flex;gap:8px;margin-top:9px}
+.mini-action{border:1px solid #c91b30;border-radius:10px;background:#0c0b0e;color:#fff;padding:9px 14px;font-weight:bold;font-size:13px;text-decoration:none;cursor:pointer}
+.mini-action:hover{background:#3a0d17}
+.hub-list{display:none;width:min(100%,600px);grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;padding:9px;background:#0d0b0e;border:1px solid #8d1829;border-radius:12px}
+.hub-list.open{display:grid}
+.hub-item{display:flex;justify-content:space-between;gap:8px;background:#191317;border:1px solid #49202a;color:#fff;padding:8px;border-radius:8px;cursor:pointer;font-weight:bold}
+.hub-item span{color:#39dc81;font-size:11px}
+.staff-drawer{display:none;width:100%;margin-top:8px;padding:10px;background:#0b090c;border:1px solid #76182a;border-radius:12px}
+.staff-drawer.open{display:block}
+.staff-drawer h3{margin:0 0 8px;font-size:13px;color:#ff5364}
+.staff-drawer h3 b{color:#ff263d}
+.staffgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.staff{background:#171217;border:1px solid #3c2028;border-radius:8px;padding:7px;text-align:center;font-size:11px}
+.avatar{width:28px;height:28px;border-radius:7px;background:#c90020;display:grid;place-items:center;margin:0 auto 4px;font-size:17px;font-weight:bold}
+.roles-wrap{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.role{font-size:9px;color:#ffc5ca;background:#45101b;border:1px solid #762032;border-radius:5px;padding:3px}
+.staff-side{padding:13px}
+.staff-side h3{font-size:14px}
+.staff-side h3 b{color:#ff253a}
+.staff-row{height:41px;display:flex;align-items:center;gap:12px;padding:5px 8px;margin-top:5px;border:1px solid #29242a;border-radius:10px;background:linear-gradient(100deg,#17151a,#0d0c10);font-size:13px}
+.role-letter{width:34px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:22px;font-weight:900;font-style:italic;background:#bd001b;color:white}
+.role-letter.blue{background:#0b327d}
+.role-letter.green{background:#006d34}
+.countdown-card h3{justify-content:center;color:#ff253a;font-size:16px}
+.countdown-card h3 b{color:#ff253a}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.countbox{border:1px solid #e31630;border-radius:10px;padding:9px 3px;text-align:center;background:#09080b}
+.countbox strong{display:block;color:#fff;font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums}
+.countbox small{color:#eee;font-size:11px}
+.countnote{font-size:12px;text-align:center;color:#ddd;margin:8px 0 0}
+.right-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-mini{padding:11px 8px;text-align:center;font-size:12px}
+.stat-mini b{display:block;font-size:16px;margin-top:5px}
+.stat-mini .online-text{color:#14df6e}
+.stat-mini.full{grid-column:1/-1}
+.bottom-games{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:0;margin-top:0;border:2px solid #b60f25;border-radius:15px;overflow:hidden;background:#09080b}
+.bottom-game{min-height:130px;padding:11px 14px;border-right:1px solid #8e1426;background:linear-gradient(130deg,#151015,#08080a);text-align:center;position:relative}
+.bottom-game h3{margin:0 0 8px;text-align:right;font-size:15px}
+.bottom-game h3 button{float:left;border:0;background:transparent;color:#eee;font-size:11px;cursor:pointer}
+.bottom-game p{font-size:12px;margin:9px 0}
+.bottom-game>b{display:block;color:#ff293e;font-size:12px;margin-bottom:8px}
+.bottom-game>a,.fivem-links a{display:inline-block;background:linear-gradient(110deg,#a90019,#ff263c);color:#fff;text-decoration:none;border-radius:8px;padding:8px 15px;font-weight:bold;font-size:12px}
+.fivem-links{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fivem-links a{padding:7px 3px}
+.page{display:none}
+.page.active{display:block}
+.page:not(#home){padding:20px;background:linear-gradient(145deg,#130d11,#08080b);border:1px solid #761729;border-radius:15px;min-height:65vh}
+.page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;border-bottom:1px solid #5d1423;padding-bottom:12px}
+.page-banner{display:flex;align-items:center;gap:12px}
+.page-banner img{width:48px;height:48px;object-fit:cover;border-radius:9px}
+.back-btn{border:1px solid #ff6673;background:#c90020;color:#fff;border-radius:8px;padding:9px 14px;cursor:pointer}
+.serverlist{display:grid;gap:10px}
+.server,.clan-card,.staff{background:#151015;border:1px solid #4c1a25;border-radius:12px;padding:14px}
+.server{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.server small{display:block;color:#c8bfc2;margin-top:5px}
+.btn.primary{display:inline-block;background:linear-gradient(110deg,#b0001c,#ff243a);color:white;text-decoration:none;border-radius:8px;padding:10px 14px}
+.clan-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clan-meta{display:flex;align-items:center;gap:12px}
+.clan-meta img{width:55px;height:55px;border-radius:10px}
+.clan-tag{color:#ffb9c0;margin-top:5px}
+.muted{color:#ccc;line-height:1.8}
+.toast{position:fixed;bottom:18px;left:18px;background:#190d11;color:#fff;border:1px solid #d11c35;padding:12px 16px;border-radius:10px;box-shadow:0 10px 25px #0009;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50;font-size:13px}
+.toast.show{opacity:1;transform:translateY(0)}
+.foot{border-top:1px solid #40121d;margin-top:25px;padding:16px;color:#888;text-align:center;font-size:12px}
+@media(max-width:1150px){.site-header{flex-wrap:wrap;gap:8px}.logo{flex:1 1 100%;justify-content:center}.nav{flex-basis:100%;justify-content:flex-start}.home-grid{grid-template-columns:220px minmax(300px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right-stats{grid-column:1/-1}.hero-panel{min-height:570px}}
+@media(max-width:720px){.site-header{padding:8px}.mark{width:60px;height:60px}.logo{min-width:0}.logo b{font-size:23px}.nav button{padding:10px;font-size:12px}.home-grid{grid-template-columns:1fr}.left-panel{display:grid;grid-template-columns:1fr 1fr}.hero-panel{min-height:550px;grid-row:1}.right-panel{grid-column:auto;display:flex}.bottom-games{grid-template-columns:1fr 1fr}.bottom-game{min-height:125px}.staff-side{order:0}}
+@media(max-width:480px){main{padding:8px}.left-panel{grid-template-columns:1fr}.hero-panel{min-height:520px;padding:12px 8px}.hero-art{inset:0 0 120px}.hero-art img{width:115%;height:100%;max-width:none}.hero-brand{font-size:40px}.hero-tag{font-size:15px}.hero-family{font-size:14px}.hero-counts{font-size:12px;gap:8px}.hero-actions{flex-wrap:wrap;justify-content:center}.bottom-games{grid-template-columns:1fr}.bottom-game{min-height:110px}.staffgrid{grid-template-columns:1fr 1fr}.countdown{gap:4px}.countbox{padding:7px 2px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="site-header">
+  <div class="logo">
+    <div class="mark"><img src="elite-hub-logo.webp" alt="ELITE HUB"></div>
+    <div><b>𝐄𝐋𝐈𝐓𝐄 <span>𝐇𝐔𝐁</span></b><small>GAMING COMMUNITY</small></div>
+  </div>
+  <nav class="nav main-nav" aria-label="القائمة الرئيسية">
+    <button class="active" data-page="home" data-sound="nav-home"><span class="nav-ico">⌂</span>الرئيسية</button>
+    <button data-page="fivem" data-sound="nav-fivem"><span class="nav-ico">A</span>FiveM</button>
+    <button data-page="mta" data-sound="nav-mta"><span class="nav-ico">▦</span>ULG MTA</button>
+    <button data-page="rob" data-sound="nav-rob"><span class="nav-ico">★</span>ROB RUN</button>
+    <button data-page="fortnite" data-sound="nav-fn"><span class="nav-ico">F</span>Fortnite</button>
+    <button data-page="gtav" data-sound="nav-gta"><span class="nav-ico">GT</span>GTA V</button>
+    <button data-page="minecraft" data-sound="nav-mc"><span class="nav-ico">▣</span>MINECRAFT</button>
+    <button data-page="other" data-sound="nav-other"><span class="nav-ico">🎮</span>+Other Games</button>
+  </nav>
+</aside>
+<main>
+    <div class="top">
+      <div>
+        <div class="eyebrow">WELCOME TO OUR COMMUNITY</div>
+        <h1>𝐄𝐋𝐈𝐓𝐄 𝐇𝐔𝐁</h1>
+      </div>
+      <div class="top-actions">
+        <button class="sound-btn" id="soundToggle" type="button" data-sound="toggle">🔊 الأصوات: مفعّلة</button>
+        <div id="authArea">
+          <button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>
+        </div>
+      </div>
+    </div>
 
+    <section id="home" class="page active">
+  <div class="home-grid">
+    <aside class="left-panel">
+      <div class="side-card community-card">
+        <h3><span>♛</span> المجتمع</h3>
+        <button class="side-link" data-page="clan" data-sound="nav-clan"><span>♟</span> CL Clan</button>
+        <button class="side-link" data-page="staff" data-sound="nav-staff"><span>🛡</span> ST Staff Team</button>
+        <button class="side-link" data-page="about" data-sound="nav-about"><span>ⓘ</span> عن المجتمع</button>
+      </div>
+      <div class="side-card welcome-card">
+        <div class="welcome-kicker">WELCOME TO OUR <b>COMMUNITY</b></div>
+        <div class="welcome-logo">ELITE <b>HUB</b></div>
+        <div class="sound-line"><span>🔊</span><span id="soundToggle" class="sound-switch" role="button" tabindex="0" data-sound="toggle">الأصوات: مفعّلة</span></div>
+        <div id="authArea">
+          <button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="hero-panel">
+      <div class="hero-art"><img src="elite-hub-logo.webp" alt="ELITE HUB gaming emblem"></div>
+      <div class="hero-brand">ELITE <b>HUB</b></div>
+      <div class="hero-tag">⚡ Where Elite Players Meet 🎮</div>
+      <div class="hero-sub">Gaming <i>•</i> Friends <i>•</i> Events</div>
+      <div class="hero-family">One Community, One Family 🔥</div>
+      <a class="hero-join" data-sound="dc-join" href="https://discord.gg/yfyB7BNr3" target="_blank" rel="noopener">Join The Elite!</a>
+      <div class="hero-counts"><span>🟢 35 Online</span><b></b><span>🟣 62 Members</span></div>
+      <div class="hero-actions">
+        <a class="mini-action" data-sound="dc-invite" href="https://discord.gg/yfyB7BNr3" target="_blank" rel="noopener">＋ Invite</a>
+        <button class="mini-action" id="hubToggleBtn" type="button" data-sound="dc-hub" onclick="toggleDrawer('hubList','hubToggleBtn','staffDrawer','staffToggleBtn')">☰ Hub</button>
+        <button class="mini-action" id="staffToggleBtn" type="button" data-sound="dc-staff" onclick="toggleDrawer('staffDrawer','staffToggleBtn','hubList','hubToggleBtn')">🛡 Staff</button>
+      </div>
+      <div class="hub-list" id="hubList" role="list">
+        <button class="hub-item" type="button" data-sound="hub-mta" onclick="openGamePage('mta')">▦ ULG MTA <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-fivem" onclick="openGamePage('fivem')">A FiveM <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-rob" onclick="openGamePage('rob')">★ ROB RUN <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-fn" onclick="openGamePage('fortnite')">F Fortnite <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-gta" onclick="openGamePage('gtav')">GT GTA V <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-mc" onclick="openGamePage('minecraft')">▣ MINECRAFT <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-other" onclick="openGamePage('other')">＋ Other Games <span>● متاح</span></button>
+      </div>
+      <div class="staff-drawer open" id="staffDrawer">
+        <h3>★ رولات فريق العمل <b>(Staff Team)</b></h3>
+        <div class="staffgrid">
+          <div class="staff"><div class="avatar">A</div><strong>Founder</strong><div class="roles-wrap"><span class="role">Owner</span><span class="role">Administration</span></div></div>
+          <div class="staff"><div class="avatar">M</div><strong>Moderators</strong><div class="roles-wrap"><span class="role">Moderator</span><span class="role">Support</span></div></div>
+          <div class="staff"><div class="avatar">E</div><strong>Events Team</strong><div class="roles-wrap"><span class="role">Events</span><span class="role">Community</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right-panel">
+      <div class="side-card staff-side">
+        <h3>★ رولات فريق العمل <b>(Staff Team)</b></h3>
+        <div class="staff-row"><span class="role-letter red">A</span>Founder</div>
+        <div class="staff-row"><span class="role-letter red">O</span>OwnerAdministration</div>
+        <div class="staff-row"><span class="role-letter blue">M</span>Moderators</div>
+        <div class="staff-row"><span class="role-letter blue">S</span>ModeratorSupport</div>
+        <div class="staff-row"><span class="role-letter green">E</span>Events Team</div>
+        <div class="staff-row"><span class="role-letter green">C</span>EventsCommunity</div>
+      </div>
+      <div class="side-card countdown-card">
+        <h3>◷ <b>ELITE HUB</b> العد التنازلي لعودة</h3>
+        <div class="countdown" id="countdown">
+          <div class="countbox"><strong id="cd-days">--</strong><small>يوم</small></div>
+          <div class="countbox"><strong id="cd-hours">--</strong><small>ساعة</small></div>
+          <div class="countbox"><strong id="cd-mins">--</strong><small>دقيقة</small></div>
+          <div class="countbox"><strong id="cd-secs">--</strong><small>ثانية</small></div>
+        </div>
+        <div class="countnote" id="cd-note">▦ موعد العودة: 22 يناير 2027</div>
+      </div>
+      <div class="right-stats">
+        <div class="side-card stat-mini">🎮 الألعاب المتاحة <b>6+</b></div>
+        <div class="side-card stat-mini">🟢 حالة المجتمع <b class="online-text">Online</b></div>
+        <div class="side-card stat-mini full">👤 حالة الحساب <b id="authStatusText">غير مسجّل</b></div>
+      </div>
+    </aside>
+  </div>
+  <div class="bottom-games">
+    <div class="bottom-game clan-bottom"><h3>🛡 Clan <button data-page="clan" data-sound="nav-clan">← Back</button></h3><p>يوجد الكثير من الكلانات داخل روب رن</p><b>اسم الكلان: ELITE</b><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول سيرفر روب رن</a></div>
+    <div class="bottom-game"><h3>▦ ULG MTA <button data-page="mta" data-sound="nav-mta">← Back</button></h3><p>ULG MTA https://discord.gg/ulg</p><a data-sound="join-mta" href="https://discord.gg/ulg" target="_blank" rel="noopener">دخول السيرفر</a></div>
+    <div class="bottom-game"><h3>F FiveM <button data-page="fivem" data-sound="nav-fivem">← Back</button></h3><div class="fivem-links"><a data-sound="join-fivem" href="https://discord.gg/zm2" target="_blank" rel="noopener">Server 1<br>دخول</a><a data-sound="join-fivem" href="https://discord.gg/mw7" target="_blank" rel="noopener">Server 2<br>دخول</a><a data-sound="join-fivem" href="https://discord.gg/mb7" target="_blank" rel="noopener">Server 3<br>دخول</a></div></div>
+    <div class="bottom-game"><h3>🔴 ROB RUN <button data-page="rob" data-sound="nav-rob">← Back</button></h3><p>دخول سيرفر روب رن اوفيكال</p><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول السيرفر</a></div>
+  </div>
+</section>
+
+    <section id="clan" class="page">
+      <div class="page-top">
+        <h2>Clan</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="clan-card">
+        <div class="clan-meta">
+          <img src="1000178664_2.jpg" alt="ROB RUN">
+          <div>
+            <strong>يوجد الكثير من الكلانات داخل روب رن</strong>
+            <div class="clan-tag">اسم الكلان: ELITE</div>
+          </div>
+        </div>
+        <a class="btn primary" data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول سيرفر روب رن</a>
+      </div>
+    </section>
+
+    <section id="mta" class="page">
+      <div class="page-top">
+        <div class="page-banner"><img src="1000178663_2.jpg" alt="ULG MTA"><h2>ULG MTA</h2></div>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>ULG MTA</strong><small>https://discord.gg/ulg</small></div>
+          <a class="btn primary" data-sound="join-mta" href="https://discord.gg/ulg" target="_blank" rel="noopener">دخول السيرفر</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fivem" class="page">
+      <div class="page-top">
+        <div class="page-banner"><img src="1000178661_2.png" alt="FiveM"><h2>FiveM</h2></div>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>FiveM Server 1</strong><small>https://discord.gg/zm2</small></div>
+          <a class="btn primary" data-sound="join-fivem" href="https://discord.gg/zm2" target="_blank" rel="noopener">دخول</a>
+        </div>
+        <div class="server">
+          <div><strong>FiveM Server 2</strong><small>https://discord.gg/mw7</small></div>
+          <a class="btn primary" data-sound="join-fivem" href="https://discord.gg/mw7" target="_blank" rel="noopener">دخول</a>
+        </div>
+        <div class="server">
+          <div><strong>FiveM Server 3</strong><small>https://discord.gg/mb7</small></div>
+          <a class="btn primary" data-sound="join-fivem" href="https://discord.gg/mb7" target="_blank" rel="noopener">دخول</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rob" class="page">
+      <div class="page-top">
+        <div class="page-banner"><img src="1000178664_2.jpg" alt="ROB RUN"><h2>ROB RUN</h2></div>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div>
+            <strong>دخول سيرفر روب رن اوفيكال</strong>
+            <small>https://discord.gg/robrun</small>
+          </div>
+          <a class="btn primary" data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول السيرفر</a>
+        </div>
+      </div>
+      <div class="counttitle"><h2>انتظار الوقت المتبقي لفتح سيرفر روب رن</h2><small class="eyebrow">ROB RUN</small></div>
+      <div class="countdown">
+        <div class="countbox"><strong id="rob-days">--</strong><small>يوم</small></div>
+        <div class="countbox"><strong id="rob-hours">--</strong><small>ساعة</small></div>
+        <div class="countbox"><strong id="rob-mins">--</strong><small>دقيقة</small></div>
+        <div class="countbox"><strong id="rob-secs">--</strong><small>ثانية</small></div>
+      </div>
+    </section>
+
+    <section id="fortnite" class="page">
+      <div class="page-top">
+        <h2>Fortnite</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>Epic Games Store</strong><small>تحميل وتشغيل Fortnite</small></div>
+          <a class="btn primary" data-sound="join-fn" href="https://store.epicgames.com/en-US/p/fortnite" target="_blank" rel="noopener">فتح Epic Games</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gtav" class="page">
+      <div class="page-top">
+        <h2>GTA V</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>Rockstar Games</strong><small>تحميل وتشغيل GTA V</small></div>
+          <a class="btn primary" data-sound="join-gta" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">فتح Rockstar</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="minecraft" class="page">
+      <div class="page-top">
+        <div class="page-banner"><img src="1000178662_2.jpg" alt="MINECRAFT"><h2>MINECRAFT</h2></div>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>Minecraft Official</strong><small>تحميل وتشغيل Minecraft</small></div>
+          <a class="btn primary" data-sound="join-mc" href="https://www.minecraft.net/en-us/download" target="_blank" rel="noopener">فتح الموقع</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="other" class="page">
+      <div class="page-top">
+        <h2>Other Games</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="serverlist">
+        <div class="server">
+          <div><strong>Valorant</strong><small>تحميل اللعبة</small></div>
+          <a class="btn primary" data-sound="dl-val" href="https://playvalorant.com/download" target="_blank" rel="noopener">تحميل</a>
+        </div>
+        <div class="server">
+          <div><strong>Apex Legends</strong><small>تحميل اللعبة</small></div>
+          <a class="btn primary" data-sound="dl-apex" href="https://www.ea.com/games/apex-legends/download" target="_blank" rel="noopener">تحميل</a>
+        </div>
+        <div class="server">
+          <div><strong>CS2 (Steam)</strong><small>تحميل اللعبة</small></div>
+          <a class="btn primary" data-sound="dl-cs2" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">تحميل</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="staff" class="page">
+      <div class="page-top">
+        <h2>Staff Team</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <div class="staffgrid">
+        <div class="staff"><div class="avatar">A</div><strong>Founder</strong><div class="roles-wrap"><span class="role">Owner</span><span class="role">Administration</span></div></div>
+        <div class="staff"><div class="avatar">M</div><strong>Moderators</strong><div class="roles-wrap"><span class="role">Moderator</span><span class="role">Support</span></div></div>
+        <div class="staff"><div class="avatar">E</div><strong>Events Team</strong><div class="roles-wrap"><span class="role">Events</span><span class="role">Community</span></div></div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="page-top">
+        <h2>عن المجتمع</h2>
+        <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
+      </div>
+      <p class="muted">ELITE HUB مجتمع ألعاب يجمع اللاعبين في بطولات ودردشات وفعاليات مستمرة.</p>
+    </section>
+
+    <div class="foot">ELITE HUB Gaming Community — نسخة محدثة</div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DISCORD_CLIENT_ID = '1586855196313780407';
+const DISCORD_REDIRECT_URI = window.location.origin + window.location.pathname;
+const DISCORD_AUTH_ENDPOINT = '/api/discord/auth';
+
+const buttons = [...document.querySelectorAll('.nav button, .side-link, .bottom-game button')];
+const pages = [...document.querySelectorAll('.page')];
+
+function showPage(id){
+  pages.forEach(p => p.classList.toggle('active', p.id === id));
+  buttons.forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buttons.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+
+function toggleDrawer(openId, openBtnId, closeId, closeBtnId){
+  document.getElementById(closeId).classList.remove('open');
+  document.getElementById(closeBtnId).classList.remove('open');
+  const el = document.getElementById(openId);
+  const btn = document.getElementById(openBtnId);
+  const isOpen = el.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
+function openGamePage(id){
+  document.getElementById('hubList').classList.remove('open');
+  document.getElementById('hubToggleBtn').classList.remove('open');
+  showPage(id);
+}
+
+let soundEnabled = true;
+let audioCtx = null;
+
+const SOUND_PRESETS = {
+  'nav-home':{freq:520,type:'sine',dur:0.09,slide:660},
+  'nav-fivem':{freq:340,type:'sawtooth',dur:0.11,slide:460},
+  'nav-mta':{freq:410,type:'triangle',dur:0.12,slide:530},
+  'nav-rob':{freq:610,type:'square',dur:0.08,slide:820},
+  'nav-fn':{freq:720,type:'sine',dur:0.10,slide:920},
+  'nav-gta':{freq:310,type:'sawtooth',dur:0.11,slide:410},
+  'nav-mc':{freq:260,type:'triangle',dur:0.13,slide:330},
+  'nav-other':{freq:480,type:'sine',dur:0.09,slide:560},
+  'nav-clan':{freq:640,type:'sawtooth',dur:0.10,slide:790},
+  'nav-staff':{freq:590,type:'triangle',dur:0.11,slide:710},
+  'nav-about':{freq:440,type:'sine',dur:0.12,slide:490},
+  'toggle':{freq:300,type:'square',dur:0.07,slide:600},
+  'logout':{freq:250,type:'triangle',dur:0.13,slide:180},
+  'discord-login':{freq:660,type:'triangle',dur:0.16,slide:880},
+  'dc-invite':{freq:500,type:'sine',dur:0.10,slide:640},
+  'dc-hub':{freq:560,type:'triangle',dur:0.11,slide:760},
+  'dc-staff':{freq:680,type:'square',dur:0.09,slide:830},
+  'dc-clan':{freq:620,type:'sawtooth',dur:0.10,slide:770},
+  'dc-disc':{freq:620,type:'sine',dur:0.10,slide:780},
+  'dc-join':{freq:740,type:'sawtooth',dur:0.14,slide:990},
+  'back-btn':{freq:420,type:'triangle',dur:0.09,slide:240},
+  'hub-mta':{freq:430,type:'triangle',dur:0.09,slide:590},
+  'hub-fivem':{freq:380,type:'sawtooth',dur:0.09,slide:520},
+  'hub-rob':{freq:650,type:'square',dur:0.08,slide:860},
+  'hub-fn':{freq:780,type:'sine',dur:0.09,slide:980},
+  'hub-gta':{freq:330,type:'sawtooth',dur:0.10,slide:450},
+  'hub-mc':{freq:240,type:'triangle',dur:0.12,slide:310},
+  'hub-other':{freq:510,type:'sine',dur:0.09,slide:610},
+  'join-mta':{freq:640,type:'sine',dur:0.14,slide:940},
+  'join-fivem':{freq:600,type:'triangle',dur:0.14,slide:900},
+  'join-rob':{freq:700,type:'square',dur:0.12,slide:960},
+  'join-fn':{freq:820,type:'sine',dur:0.12,slide:1040},
+  'join-gta':{freq:360,type:'sawtooth',dur:0.12,slide:540},
+  'join-mc':{freq:290,type:'triangle',dur:0.12,slide:420},
+  'dl-val':{freq:530,type:'sine',dur:0.10,slide:720},
+  'dl-apex':{freq:470,type:'square',dur:0.10,slide:660},
+  'dl-cs2':{freq:390,type:'sawtooth',dur:0.10,slide:550}
+};
+
+function playButtonSound(key){
+  if(!soundEnabled) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return;
+  if(!audioCtx) audioCtx = new Ctx();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const p = SOUND_PRESETS[key] || {freq:460,type:'sine',dur:0.09,slide:540};
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = p.type;
+  osc.frequency.setValueAtTime(p.freq, now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(80, p.slide), now + p.dur);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + p.dur + 0.02);
+}
+
+
+// Give every clickable control its own sound signature, including dynamically-rendered controls.
+(function assignUniqueButtonSounds(){
+  let index = 0;
+  document.querySelectorAll('button,a,[role="button"]').forEach((el) => {
+    if (!el.hasAttribute('data-sound')) {
+      const key = 'auto-' + index++;
+      el.setAttribute('data-sound', key);
+      const freq = 260 + ((index * 83) % 620);
+      SOUND_PRESETS[key] = {
+        freq, type: ['sine','triangle','square','sawtooth'][index % 4],
+        dur: 0.075 + (index % 5) * 0.012, slide: freq + 130 + (index % 7) * 19
+      };
+    }
+  });
+})();
+
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-sound]');
+  if(el) playButtonSound(el.dataset.sound);
+});
+
+const soundToggle = document.getElementById('soundToggle');
+soundToggle.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundToggle.classList.toggle('muted', !soundEnabled);
+  soundToggle.textContent = soundEnabled ? 'الأصوات: مفعّلة' : 'الأصوات: مكتومة';
+});
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+function startDiscordAuth(){
+  const state = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+  sessionStorage.setItem('dc_oauth_state', state);
+  const params = new URLSearchParams({
+    client_id: DISCORD_CLIENT_ID,
+    response_type: 'code',
+    redirect_uri: DISCORD_REDIRECT_URI,
+    scope: 'identify',
+    state
+  });
+  window.location.href = 'https://discord.com/oauth2/authorize?' + params.toString();
+}
+
+function renderUser(user){
+  const authArea = document.getElementById('authArea');
+  const statusEl = document.getElementById('authStatusText');
+  if(!user){
+    authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>';
+    if(statusEl){ statusEl.textContent = 'غير مسجّل'; statusEl.style.color = ''; }
+    return;
+  }
+  const avatarUrl = user.avatar
+    ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
+    : 'elite-hub-logo.webp';
+  const displayName = user.global_name || user.username || 'Discord User';
+  authArea.innerHTML = `
+    <div class="user-chip">
+      <img src="${avatarUrl}" alt="${displayName}">
+      <span>${displayName}</span>
+      <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
+    </div>
+  `;
+  if(statusEl){ statusEl.textContent = displayName; statusEl.style.color = '#44d6a0'; }
+}
+
+function logoutDiscord(){
+  playButtonSound('logout');
+  localStorage.removeItem('elite_dc_user');
+  renderUser(null);
+  showToast('تم تسجيل الخروج.');
+}
+
+async function handleOAuthCallback(){
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const state = params.get('state');
+  const savedState = sessionStorage.getItem('dc_oauth_state');
+
+  if(code){
+    history.replaceState({}, document.title, window.location.pathname);
+    if(savedState && state !== savedState){
+      showToast('فشل التحقق من جلسة الدخول (state غير متطابق).');
+      return;
+    }
+    try{
+      const res = await fetch(DISCORD_AUTH_ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ code, redirect_uri: DISCORD_REDIRECT_URI })
+      });
+      if(!res.ok) throw new Error('Auth failed');
+      const user = await res.json();
+      localStorage.setItem('elite_dc_user', JSON.stringify(user));
+      renderUser(user);
+      showToast('تم تسجيل الدخول بـ Discord بنجاح!');
+      return;
+    }catch{
+      showToast('تعذر إتمام الدخول؛ تأكد من ضبط /api/discord/auth و DISCORD_CLIENT_SECRET على الاستضافة.');
+    }
+  }
+  const cached = localStorage.getItem('elite_dc_user');
+  if(cached){
+    try{ renderUser(JSON.parse(cached)); }catch{}
+  }
+}
+handleOAuthCallback();
+
+const targetDate = new Date('2027-01-22T00:00:00').getTime();
+function setTimer(prefix, diff){
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById(prefix + '-days').textContent = String(d).padStart(2,'0');
+  document.getElementById(prefix + '-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById(prefix + '-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById(prefix + '-secs').textContent = String(s).padStart(2,'0');
+}
+function updateCountdown(){
+  const diff = Math.max(0, targetDate - Date.now());
+  setTimer('cd', diff);
+  setTimer('rob', diff);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
