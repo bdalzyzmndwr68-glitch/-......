@@ -157,6 +157,22 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 @media(max-width:1150px){.site-header{flex-wrap:wrap;gap:8px}.logo{flex:1 1 100%;justify-content:center}.nav{flex-basis:100%;justify-content:flex-start}.home-grid{grid-template-columns:220px minmax(300px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right-stats{grid-column:1/-1}.hero-panel{min-height:570px}}
 @media(max-width:720px){.site-header{padding:8px}.mark{width:60px;height:60px}.logo{min-width:0}.logo b{font-size:23px}.nav button{padding:10px;font-size:12px}.home-grid{grid-template-columns:1fr}.left-panel{display:grid;grid-template-columns:1fr 1fr}.hero-panel{min-height:550px;grid-row:1}.right-panel{grid-column:auto;display:flex}.bottom-games{grid-template-columns:1fr 1fr}.bottom-game{min-height:125px}.staff-side{order:0}}
 @media(max-width:480px){main{padding:8px}.left-panel{grid-template-columns:1fr}.hero-panel{min-height:520px;padding:12px 8px}.hero-art{inset:0 0 120px}.hero-art img{width:115%;height:100%;max-width:none}.hero-brand{font-size:40px}.hero-tag{font-size:15px}.hero-family{font-size:14px}.hero-counts{font-size:12px;gap:8px}.hero-actions{flex-wrap:wrap;justify-content:center}.bottom-games{grid-template-columns:1fr}.bottom-game{min-height:110px}.staffgrid{grid-template-columns:1fr 1fr}.countdown{gap:4px}.countbox{padding:7px 2px}}
+
+.auth-modal-backdrop{position:fixed;inset:0;background:#000000b8;display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.auth-modal-backdrop.open{display:flex}
+.auth-modal{width:min(100%,420px);background:linear-gradient(145deg,#150d12,#09080c);border:1px solid #ff3b4f;border-radius:16px;padding:20px;box-shadow:0 0 35px #ff1c2f44;text-align:right}
+.auth-modal h3{margin:0 0 6px;font-size:18px;color:#fff}
+.auth-modal p{margin:0 0 14px;font-size:12px;color:#c8bfc2;line-height:1.7}
+.auth-field{margin-bottom:12px}
+.auth-field label{display:block;font-size:12px;color:#ffb9c0;margin-bottom:5px;font-weight:bold}
+.auth-field input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #5d1825;background:#0d090c;color:#fff;font:13px Tahoma,Arial}
+.auth-presets{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.auth-preset-btn{flex:1;min-width:120px;padding:8px 10px;border-radius:10px;border:1px solid #4c1a25;background:#191015;color:#fff;font:700 12px Tahoma,Arial;cursor:pointer}
+.auth-preset-btn:hover{border-color:#ff3b4f;background:#2b1017}
+.auth-modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.auth-save-btn{border:1px solid #ff6471;background:linear-gradient(135deg,#ff283c,#c0001d);color:#fff;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.auth-cancel-btn{border:1px solid #4c1a25;background:#151015;color:#ddd;padding:10px 14px;border-radius:10px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -477,6 +493,34 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
   </main>
 </div>
 
+
+<div class="auth-modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="auth-modal">
+    <h3 id="authModalTitle">حفظ حساب Discord على جهازك</h3>
+    <p>بما أن مسار <code>/api/discord/auth</code> غير مفعّل على الاستضافة، يمكنك إكمال التسجيل هنا وحفظ اسمك وصورتك وبياناتك محلياً لتبقى ظاهرة كـ <strong>مسجّل</strong> مع زر خروج.</p>
+    <div class="auth-presets">
+      <button class="auth-preset-btn" type="button" onclick="useDiscordPreset('elite')">استخدام شعار ELITE HUB</button>
+      <button class="auth-preset-btn" type="button" onclick="useDiscordPreset('discord')">استخدام صورة ديسكورد</button>
+    </div>
+    <div class="auth-field">
+      <label for="authNameInput">اسم الحساب (Username / Display Name)</label>
+      <input id="authNameInput" type="text" placeholder="مثال: em_ar0882">
+    </div>
+    <div class="auth-field">
+      <label for="authIdInput">Discord ID (اختياري)</label>
+      <input id="authIdInput" type="text" placeholder="مثال: 1586855196313780407">
+    </div>
+    <div class="auth-field">
+      <label for="authAvatarInput">رابط صورة الحساب (Avatar URL)</label>
+      <input id="authAvatarInput" type="url" placeholder="https://... أو elite-hub-logo.webp">
+    </div>
+    <div class="auth-modal-actions">
+      <button class="auth-cancel-btn" type="button" onclick="closeAuthModal()">إلغاء</button>
+      <button class="auth-save-btn" type="button" onclick="saveManualDiscordUser()">حفظ وتسجيل الدخول</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -643,14 +687,14 @@ function renderUser(user){
     if(statusEl){ statusEl.textContent = 'غير مسجّل'; statusEl.style.color = ''; }
     return;
   }
-  const avatarUrl = user.avatar
+  const avatarUrl = user.avatar_url || (user.avatar
     ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
-    : 'elite-hub-logo.webp';
+    : 'elite-hub-logo.webp');
   const displayName = user.global_name || user.username || 'Discord User';
   const chipHtml = `
     <div class="user-chip">
-      <img src="${avatarUrl}" alt="${displayName}">
-      <div class="user-meta">
+      <img src="${avatarUrl}" alt="${displayName}" onclick="openAuthModal()" title="تعديل بيانات الحساب" style="cursor:pointer">
+      <div class="user-meta" onclick="openAuthModal()" title="تعديل بيانات الحساب" style="cursor:pointer">
         <b>${displayName}</b>
         <small>● مسجّل</small>
       </div>
@@ -659,6 +703,48 @@ function renderUser(user){
   `;
   areas.forEach(a => { a.innerHTML = chipHtml; });
   if(statusEl){ statusEl.textContent = `مسجّل: ${displayName}`; statusEl.style.color = '#39dc81'; }
+}
+
+function openAuthModal(){
+  const cached = localStorage.getItem('elite_dc_user');
+  let u = null;
+  if(cached){ try{ u = JSON.parse(cached); }catch{} }
+  document.getElementById('authNameInput').value = (u && (u.global_name || u.username)) || '';
+  document.getElementById('authIdInput').value = (u && u.id) || '';
+  document.getElementById('authAvatarInput').value = (u && u.avatar_url) || 'elite-hub-logo.webp';
+  document.getElementById('authModal').classList.add('open');
+}
+
+function closeAuthModal(){
+  document.getElementById('authModal').classList.remove('open');
+}
+
+function useDiscordPreset(kind){
+  const idVal = document.getElementById('authIdInput').value.trim();
+  if(kind === 'discord' && idVal){
+    document.getElementById('authAvatarInput').value = `https://cdn.discordapp.com/embed/avatars/${Math.abs(Number(idVal) || 0) % 6}.png`;
+  } else if(kind === 'discord'){
+    document.getElementById('authAvatarInput').value = 'https://cdn.discordapp.com/embed/avatars/0.png';
+  } else {
+    document.getElementById('authAvatarInput').value = 'elite-hub-logo.webp';
+  }
+}
+
+function saveManualDiscordUser(){
+  const name = document.getElementById('authNameInput').value.trim() || 'Discord User';
+  const id = document.getElementById('authIdInput').value.trim() || String(Date.now());
+  const avatarUrl = document.getElementById('authAvatarInput').value.trim() || 'elite-hub-logo.webp';
+  const user = {
+    id,
+    username: name,
+    global_name: name,
+    avatar_url: avatarUrl,
+    saved_at: new Date().toISOString()
+  };
+  localStorage.setItem('elite_dc_user', JSON.stringify(user));
+  renderUser(user);
+  closeAuthModal();
+  showToast('تم حفظ البيانات وتسجيل الدخول بنجاح!');
 }
 
 function logoutDiscord(){
@@ -693,7 +779,8 @@ async function handleOAuthCallback(){
       showToast('تم تسجيل الدخول بـ Discord بنجاح!');
       return;
     }catch{
-      showToast('تعذر إتمام الدخول؛ تأكد من ضبط /api/discord/auth و DISCORD_CLIENT_SECRET على الاستضافة.');
+      openAuthModal();
+      showToast('تم الرجوع من Discord — احفظ بيانات حسابك هنا ليظهر كـ مسجّل.');
     }
   }
   const cached = localStorage.getItem('elite_dc_user');
