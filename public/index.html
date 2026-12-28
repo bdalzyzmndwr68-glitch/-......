@@ -36,6 +36,9 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 .side-link{display:flex;align-items:center;gap:12px;width:100%;text-align:right;margin-top:7px;padding:12px;border-radius:12px;border:1px solid #29252c;background:linear-gradient(145deg,#19171c,#0e0d11);color:#f4eff0;font:700 14px Tahoma;cursor:pointer}
 .side-link span{font-size:20px;color:#e6e5ec}
 .side-link:hover{border-color:#ff3146;background:#251016}
+.voice-card{padding:14px 12px;text-align:center}
+.voice-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #ff6471;background:linear-gradient(135deg,#ff283c,#c0001d);color:#fff;font:700 14px Tahoma,Arial;text-decoration:none;cursor:pointer;box-shadow:0 5px 18px #f10d2e44}
+.voice-btn:hover{filter:brightness(1.12)}
 .welcome-card{margin-top:auto;padding:16px 13px}
 .welcome-kicker{font-size:12px;font-weight:bold;text-align:center}
 .welcome-kicker b{color:var(--red)}
@@ -53,7 +56,19 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 .hero-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09060920 0%,#08060912 48%,#050507 100%),radial-gradient(ellipse at 50% 45%,transparent 0, #060507a8 85%);pointer-events:none}
 .hero-art{position:absolute;inset:0 0 90px;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .hero-art img{height:min(100%,540px);width:min(100%,540px);object-fit:contain;filter:drop-shadow(0 0 35px #f10b2f88)}
-.hero-brand,.hero-tag,.hero-sub,.hero-family,.hero-join,.hero-counts,.hero-actions,.hub-list,.staff-drawer{position:relative;z-index:1}
+.hero-brand,.hero-tag,.hero-sub,.hero-family,.hero-join,.hero-counts,.hero-actions,.hub-list,.staff-drawer,.music-player{position:relative;z-index:2}
+.music-player{width:min(100%,460px);margin:0 auto 14px;padding:10px 14px;border-radius:14px;border:1px solid #a0172b;background:linear-gradient(145deg,rgba(24,12,17,.92),rgba(8,7,10,.92));box-shadow:0 0 22px #f10b2f33,inset 0 0 14px #f20d1714;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:8px}
+.music-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music-info{text-align:right;min-width:0;flex:1}
+.music-info small{display:block;font-size:10px;color:#ff4c5e;letter-spacing:.5px;font-weight:bold}
+.music-info strong{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-controls{display:flex;align-items:center;gap:6px}
+.music-btn{width:34px;height:34px;border-radius:9px;border:1px solid #5d1825;background:#191015;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:14px;transition:.15s}
+.music-btn:hover{border-color:#ff3146;background:#3a1019}
+.music-btn.play{background:linear-gradient(135deg,#ff283c,#c0001d);border-color:#ff6471;box-shadow:0 0 12px #f10d2e55}
+.music-volume{display:flex;align-items:center;gap:8px;direction:ltr}
+.music-volume input[type="range"]{flex:1;accent-color:#ff243a;cursor:pointer;height:5px}
+.music-mute{border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px;padding:2px 4px}
 .hero-brand{font-size:clamp(32px,5vw,64px);font-weight:1000;font-style:italic;letter-spacing:-3px;text-shadow:0 4px 8px #000,0 0 22px #e5002c;margin-bottom:4px}
 .hero-brand b{color:#ff1b31}
 .hero-tag{font-size:clamp(16px,2vw,23px);font-weight:bold;text-shadow:0 2px 8px #000;margin-top:2px}
@@ -182,6 +197,10 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
         <button class="side-link" data-page="staff" data-sound="nav-staff"><span>🛡</span> ST Staff Team</button>
         <button class="side-link" data-page="about" data-sound="nav-about"><span>ⓘ</span> عن المجتمع</button>
       </div>
+      <div class="side-card voice-card">
+        <h3><span>🎙</span> Voice Room</h3>
+        <a class="voice-btn" data-sound="join-voice" href="https://discord.gg/yfyB7BNr3" target="_blank" rel="noopener">Join Voice</a>
+      </div>
       <div class="side-card welcome-card">
         <div class="welcome-kicker">WELCOME TO OUR <b>COMMUNITY</b></div>
         <div class="welcome-logo">ELITE <b>HUB</b></div>
@@ -194,6 +213,23 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 
     <div class="hero-panel">
       <div class="hero-art"><img src="elite-hub-logo.webp" alt="ELITE HUB gaming emblem"></div>
+      <div class="music-player" id="musicPlayer">
+        <div class="music-top">
+          <div class="music-controls">
+            <button class="music-btn" type="button" id="musicPrev" title="السابق" data-sound="music-prev">⏮</button>
+            <button class="music-btn play" type="button" id="musicPlay" title="تشغيل / إيقاف" data-sound="music-play">▶</button>
+            <button class="music-btn" type="button" id="musicNext" title="التالي" data-sound="music-next">⏭</button>
+          </div>
+          <div class="music-info">
+            <small>🎵 ELITE RADIO</small>
+            <strong id="musicTitle">اختر أغنية واضغط تشغيل</strong>
+          </div>
+        </div>
+        <div class="music-volume">
+          <button class="music-mute" type="button" id="musicMute" title="كتم الصوت">🔊</button>
+          <input type="range" id="musicVol" min="0" max="1" step="0.01" value="0.5" aria-label="مستوى الصوت">
+        </div>
+      </div>
       <div class="hero-brand">ELITE <b>HUB</b></div>
       <div class="hero-tag">⚡ Where Elite Players Meet 🎮</div>
       <div class="hero-sub">Gaming <i>•</i> Friends <i>•</i> Events</div>
@@ -493,6 +529,10 @@ const SOUND_PRESETS = {
   'dc-clan':{freq:620,type:'sawtooth',dur:0.10,slide:770},
   'dc-disc':{freq:620,type:'sine',dur:0.10,slide:780},
   'dc-join':{freq:740,type:'sawtooth',dur:0.14,slide:990},
+  'join-voice':{freq:680,type:'triangle',dur:0.14,slide:920},
+  'music-play':{freq:620,type:'triangle',dur:0.11,slide:760},
+  'music-next':{freq:540,type:'sine',dur:0.09,slide:680},
+  'music-prev':{freq:480,type:'sine',dur:0.09,slide:380},
   'back-btn':{freq:420,type:'triangle',dur:0.09,slide:240},
   'hub-mta':{freq:430,type:'triangle',dur:0.09,slide:590},
   'hub-fivem':{freq:380,type:'sawtooth',dur:0.09,slide:520},
@@ -645,6 +685,123 @@ async function handleOAuthCallback(){
   }
 }
 handleOAuthCallback();
+
+const PLAYLIST = [
+  { title: 'الأغنية الأولى (song1.mp3)', src: 'song1.mp3' },
+  { title: 'الأغنية الثانية (song2.mp3)', src: 'song2.mp3' }
+];
+
+let trackIdx = 0;
+let isPlaying = false;
+let isMuted = false;
+let musicAudio = new Audio();
+musicAudio.volume = 0.5;
+let demoTimer = null;
+
+const musicPlayBtn = document.getElementById('musicPlay');
+const musicPrevBtn = document.getElementById('musicPrev');
+const musicNextBtn = document.getElementById('musicNext');
+const musicTitleEl = document.getElementById('musicTitle');
+const musicVolEl = document.getElementById('musicVol');
+const musicMuteBtn = document.getElementById('musicMute');
+
+function updateTrackUI(){
+  musicTitleEl.textContent = PLAYLIST[trackIdx].title;
+  musicPlayBtn.textContent = isPlaying ? '⏸' : '▶';
+  musicMuteBtn.textContent = isMuted || Number(musicVolEl.value) === 0 ? '🔇' : '🔊';
+}
+
+function stopDemoSynth(){
+  if(demoTimer){ clearInterval(demoTimer); demoTimer = null; }
+}
+
+function startDemoSynth(){
+  stopDemoSynth();
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return;
+  if(!audioCtx) audioCtx = new Ctx();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const patterns = [
+    [220, 261.6, 329.6, 261.6],
+    [196, 246.9, 293.7, 392.0]
+  ];
+  const notes = patterns[trackIdx % patterns.length];
+  let step = 0;
+  demoTimer = setInterval(() => {
+    if(!isPlaying || isMuted) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = trackIdx % 2 === 0 ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(notes[step % notes.length], now);
+    const vol = Math.max(0.0001, Number(musicVolEl.value) * 0.14);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.45);
+    step++;
+  }, 460);
+}
+
+function loadAndPlay(){
+  const track = PLAYLIST[trackIdx];
+  musicAudio.pause();
+  stopDemoSynth();
+  if(track.src){
+    musicAudio.src = track.src;
+    musicAudio.volume = isMuted ? 0 : Number(musicVolEl.value);
+    musicAudio.play().catch(() => {
+      startDemoSynth();
+    });
+  } else {
+    startDemoSynth();
+  }
+  isPlaying = true;
+  updateTrackUI();
+}
+
+musicPlayBtn.addEventListener('click', () => {
+  if(isPlaying){
+    isPlaying = false;
+    musicAudio.pause();
+    stopDemoSynth();
+    updateTrackUI();
+  } else {
+    loadAndPlay();
+  }
+});
+
+musicNextBtn.addEventListener('click', () => {
+  trackIdx = (trackIdx + 1) % PLAYLIST.length;
+  loadAndPlay();
+});
+
+musicPrevBtn.addEventListener('click', () => {
+  trackIdx = (trackIdx - 1 + PLAYLIST.length) % PLAYLIST.length;
+  loadAndPlay();
+});
+
+musicVolEl.addEventListener('input', () => {
+  isMuted = false;
+  musicAudio.volume = Number(musicVolEl.value);
+  updateTrackUI();
+});
+
+musicMuteBtn.addEventListener('click', () => {
+  isMuted = !isMuted;
+  musicAudio.volume = isMuted ? 0 : Number(musicVolEl.value);
+  updateTrackUI();
+});
+
+musicAudio.addEventListener('ended', () => {
+  trackIdx = (trackIdx + 1) % PLAYLIST.length;
+  loadAndPlay();
+});
+
+updateTrackUI();
 
 const targetDate = new Date('2027-01-22T00:00:00').getTime();
 const robWipeDate = new Date('2026-12-31T00:00:00').getTime();
