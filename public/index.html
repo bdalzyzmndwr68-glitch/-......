@@ -70,6 +70,7 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 .hub-list.open{display:grid}
 .hub-item{display:flex;justify-content:space-between;gap:8px;background:#191317;border:1px solid #49202a;color:#fff;padding:8px;border-radius:8px;cursor:pointer;font-weight:bold}
 .hub-item span{color:#39dc81;font-size:11px}
+.hub-item span.offline-status{color:#ff3b4f}
 .staff-drawer{display:none;width:100%;margin-top:8px;padding:10px;background:#0b090c;border:1px solid #76182a;border-radius:12px}
 .staff-drawer.open{display:block}
 .staff-drawer h3{margin:0 0 8px;font-size:13px;color:#ff5364}
@@ -118,6 +119,14 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 .server,.clan-card,.staff{background:#151015;border:1px solid #4c1a25;border-radius:12px;padding:14px}
 .server{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .server small{display:block;color:#c8bfc2;margin-top:5px}
+.rob-card{background:linear-gradient(145deg,#1a0c10,#0c080a);border:1px solid #a0172b;border-radius:14px;padding:20px;margin:14px 0 18px;box-shadow:0 0 22px #ff1c2f1f,inset 0 0 18px #ff1c2f0d;text-align:center}
+.rob-card-title{font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:8px}
+.rob-badge{display:inline-flex;align-items:center;gap:6px;background:#3a0c14;border:1px solid #ff3b4f;color:#ff8a95;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:bold;margin-bottom:16px}
+.rob-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;text-align:center}
+.rob-info-item{background:#0e090c;border:1px solid #4c1a25;border-radius:10px;padding:12px}
+.rob-info-item small{display:block;color:#b8aeb1;font-size:12px;margin-bottom:5px}
+.rob-info-item strong{display:block;color:#fff;font-size:16px;direction:ltr}
+.rob-info-item.highlight strong{color:#ff3b4f}
 .btn.primary{display:inline-block;background:linear-gradient(110deg,#b0001c,#ff243a);color:white;text-decoration:none;border-radius:8px;padding:10px 14px}
 .clan-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .clan-meta{display:flex;align-items:center;gap:12px}
@@ -199,7 +208,7 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
       <div class="hub-list" id="hubList" role="list">
         <button class="hub-item" type="button" data-sound="hub-mta" onclick="openGamePage('mta')">▦ ULG MTA <span>● متاح</span></button>
         <button class="hub-item" type="button" data-sound="hub-fivem" onclick="openGamePage('fivem')">A FiveM <span>● متاح</span></button>
-        <button class="hub-item" type="button" data-sound="hub-rob" onclick="openGamePage('rob')">★ ROB RUN <span>● متاح</span></button>
+        <button class="hub-item" type="button" data-sound="hub-rob" onclick="openGamePage('rob')">★ ROB RUN <span class="offline-status">● أوفلاين</span></button>
         <button class="hub-item" type="button" data-sound="hub-fn" onclick="openGamePage('fortnite')">F Fortnite <span>● متاح</span></button>
         <button class="hub-item" type="button" data-sound="hub-gta" onclick="openGamePage('gtav')">GT GTA V <span>● متاح</span></button>
         <button class="hub-item" type="button" data-sound="hub-mc" onclick="openGamePage('minecraft')">▣ MINECRAFT <span>● متاح</span></button>
@@ -243,10 +252,10 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
     </aside>
   </div>
   <div class="bottom-games">
-    <div class="bottom-game clan-bottom"><h3>🛡 Clan <button data-page="clan" data-sound="nav-clan">← Back</button></h3><p>يوجد الكثير من الكلانات داخل روب رن</p><b>اسم الكلان: ELITE</b><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول سيرفر روب رن</a></div>
+    <div class="bottom-game clan-bottom"><h3>🛡 Clan <button data-page="clan" data-sound="nav-clan">← Back</button></h3><p>CLANE name :ELITE</p><b>Rob Run • Offline now 🎅</b><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول سيرفر روب رن</a></div>
     <div class="bottom-game"><h3>▦ ULG MTA <button data-page="mta" data-sound="nav-mta">← Back</button></h3><p>ULG MTA https://discord.gg/ulg</p><a data-sound="join-mta" href="https://discord.gg/ulg" target="_blank" rel="noopener">دخول السيرفر</a></div>
     <div class="bottom-game"><h3>F FiveM <button data-page="fivem" data-sound="nav-fivem">← Back</button></h3><div class="fivem-links"><a data-sound="join-fivem" href="https://discord.gg/zm2" target="_blank" rel="noopener">Server 1<br>دخول</a><a data-sound="join-fivem" href="https://discord.gg/mw7" target="_blank" rel="noopener">Server 2<br>دخول</a><a data-sound="join-fivem" href="https://discord.gg/mb7" target="_blank" rel="noopener">Server 3<br>دخول</a></div></div>
-    <div class="bottom-game"><h3>🔴 ROB RUN <button data-page="rob" data-sound="nav-rob">← Back</button></h3><p>دخول سيرفر روب رن اوفيكال</p><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول السيرفر</a></div>
+    <div class="bottom-game"><h3>🔴 ROB RUN <button data-page="rob" data-sound="nav-rob">← Back</button></h3><p>Offline now 🎅 | I'd Server: 1780</p><a data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول السيرفر</a></div>
   </div>
 </section>
 
@@ -257,10 +266,10 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
       </div>
       <div class="clan-card">
         <div class="clan-meta">
-          <img src="1000178664_2.jpg" alt="ROB RUN">
+          <img src="1000178664.jpg" alt="ROB RUN">
           <div>
-            <strong>يوجد الكثير من الكلانات داخل روب رن</strong>
-            <div class="clan-tag">اسم الكلان: ELITE</div>
+            <strong>Rob Run — Offline now 🎅</strong>
+            <div class="clan-tag">CLANE name :ELITE • I'd Server: 1780 • Wipe in 🕒 : 12/31/206</div>
           </div>
         </div>
         <a class="btn primary" data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول سيرفر روب رن</a>
@@ -269,7 +278,7 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 
     <section id="mta" class="page">
       <div class="page-top">
-        <div class="page-banner"><img src="1000178663_2.jpg" alt="ULG MTA"><h2>ULG MTA</h2></div>
+        <div class="page-banner"><img src="1000178663.jpg" alt="ULG MTA"><h2>ULG MTA</h2></div>
         <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
       </div>
       <div class="serverlist">
@@ -282,7 +291,7 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 
     <section id="fivem" class="page">
       <div class="page-top">
-        <div class="page-banner"><img src="1000178661_2.png" alt="FiveM"><h2>FiveM</h2></div>
+        <div class="page-banner"><img src="1000178661.png" alt="FiveM"><h2>FiveM</h2></div>
         <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
       </div>
       <div class="serverlist">
@@ -303,9 +312,29 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 
     <section id="rob" class="page">
       <div class="page-top">
-        <div class="page-banner"><img src="1000178664_2.jpg" alt="ROB RUN"><h2>ROB RUN</h2></div>
+        <div class="page-banner"><img src="1000178664.jpg" alt="ROB RUN"><h2>Rob Run</h2></div>
         <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
       </div>
+
+      <div class="rob-card">
+        <div class="rob-card-title">Rob Run</div>
+        <div class="rob-badge">Offline now 🎅</div>
+        <div class="rob-info-grid">
+          <div class="rob-info-item">
+            <small>Server ID</small>
+            <strong>I'd Server: 1780</strong>
+          </div>
+          <div class="rob-info-item highlight">
+            <small>Next Wipe</small>
+            <strong>Wipe in 🕒 : 12/31/206</strong>
+          </div>
+          <div class="rob-info-item">
+            <small>Clan</small>
+            <strong>CLANE name :ELITE</strong>
+          </div>
+        </div>
+      </div>
+
       <div class="serverlist">
         <div class="server">
           <div>
@@ -315,7 +344,8 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
           <a class="btn primary" data-sound="join-rob" href="https://discord.gg/robrun" target="_blank" rel="noopener">دخول السيرفر</a>
         </div>
       </div>
-      <div class="counttitle"><h2>انتظار الوقت المتبقي لفتح سيرفر روب رن</h2><small class="eyebrow">ROB RUN</small></div>
+
+      <div class="counttitle"><h2>Wipe in 🕒 : 12/31/206</h2><small class="eyebrow">Rob Run • Offline now 🎅</small></div>
       <div class="countdown">
         <div class="countbox"><strong id="rob-days">--</strong><small>يوم</small></div>
         <div class="countbox"><strong id="rob-hours">--</strong><small>ساعة</small></div>
@@ -352,7 +382,7 @@ main{max-width:1800px;width:100%;margin:auto;padding:14px 16px 28px}
 
     <section id="minecraft" class="page">
       <div class="page-top">
-        <div class="page-banner"><img src="1000178662_2.jpg" alt="MINECRAFT"><h2>MINECRAFT</h2></div>
+        <div class="page-banner"><img src="1000178662.jpg" alt="MINECRAFT"><h2>MINECRAFT</h2></div>
         <button class="back-btn" type="button" data-sound="back-btn" onclick="showPage('home')">← Back</button>
       </div>
       <div class="serverlist">
@@ -504,8 +534,6 @@ function playButtonSound(key){
   osc.stop(now + p.dur + 0.02);
 }
 
-
-// Give every clickable control its own sound signature, including dynamically-rendered controls.
 (function assignUniqueButtonSounds(){
   let index = 0;
   document.querySelectorAll('button,a,[role="button"]').forEach((el) => {
@@ -555,12 +583,10 @@ function startDiscordAuth(){
 }
 
 function renderUser(user){
-  const authAreas = document.querySelectorAll('#authArea');
+  const authArea = document.getElementById('authArea');
   const statusEl = document.getElementById('authStatusText');
   if(!user){
-    authAreas.forEach(authArea => {
-      authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>';
-    });
+    authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>';
     if(statusEl){ statusEl.textContent = 'غير مسجّل'; statusEl.style.color = ''; }
     return;
   }
@@ -568,16 +594,14 @@ function renderUser(user){
     ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
     : 'elite-hub-logo.webp';
   const displayName = user.global_name || user.username || 'Discord User';
-  authAreas.forEach(authArea => {
-    authArea.innerHTML = `
-      <div class="user-chip">
-        <img src="${avatarUrl}" alt="${displayName}">
-        <span>أنت الآن مفعل</span>
-        <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
-      </div>
-    `;
-  });
-  if(statusEl){ statusEl.textContent = 'أنت الآن مفعل'; statusEl.style.color = '#44d6a0'; }
+  authArea.innerHTML = `
+    <div class="user-chip">
+      <img src="${avatarUrl}" alt="${displayName}">
+      <span>${displayName}</span>
+      <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
+    </div>
+  `;
+  if(statusEl){ statusEl.textContent = displayName; statusEl.style.color = '#44d6a0'; }
 }
 
 function logoutDiscord(){
@@ -623,6 +647,7 @@ async function handleOAuthCallback(){
 handleOAuthCallback();
 
 const targetDate = new Date('2027-01-22T00:00:00').getTime();
+const robWipeDate = new Date('2026-12-31T00:00:00').getTime();
 function setTimer(prefix, diff){
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff % 86400000) / 3600000);
@@ -634,9 +659,9 @@ function setTimer(prefix, diff){
   document.getElementById(prefix + '-secs').textContent = String(s).padStart(2,'0');
 }
 function updateCountdown(){
-  const diff = Math.max(0, targetDate - Date.now());
-  setTimer('cd', diff);
-  setTimer('rob', diff);
+  const now = Date.now();
+  setTimer('cd', Math.max(0, targetDate - now));
+  setTimer('rob', Math.max(0, robWipeDate - now));
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
