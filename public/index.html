@@ -555,10 +555,12 @@ function startDiscordAuth(){
 }
 
 function renderUser(user){
-  const authArea = document.getElementById('authArea');
+  const authAreas = document.querySelectorAll('#authArea');
   const statusEl = document.getElementById('authStatusText');
   if(!user){
-    authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">تسجيل الدخول بـ Discord</button>';
+    authAreas.forEach(authArea => {
+      authArea.innerHTML = '<button class="discord" id="discordLoginBtn" type="button" data-sound="discord-login" onclick="startDiscordAuth()">◉ تسجيل الدخول بـ Discord</button>';
+    });
     if(statusEl){ statusEl.textContent = 'غير مسجّل'; statusEl.style.color = ''; }
     return;
   }
@@ -566,14 +568,16 @@ function renderUser(user){
     ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
     : 'elite-hub-logo.webp';
   const displayName = user.global_name || user.username || 'Discord User';
-  authArea.innerHTML = `
-    <div class="user-chip">
-      <img src="${avatarUrl}" alt="${displayName}">
-      <span>${displayName}</span>
-      <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
-    </div>
-  `;
-  if(statusEl){ statusEl.textContent = displayName; statusEl.style.color = '#44d6a0'; }
+  authAreas.forEach(authArea => {
+    authArea.innerHTML = `
+      <div class="user-chip">
+        <img src="${avatarUrl}" alt="${displayName}">
+        <span>أنت الآن مفعل</span>
+        <button class="logout-btn" type="button" data-sound="logout" onclick="logoutDiscord()">خروج</button>
+      </div>
+    `;
+  });
+  if(statusEl){ statusEl.textContent = 'أنت الآن مفعل'; statusEl.style.color = '#44d6a0'; }
 }
 
 function logoutDiscord(){
